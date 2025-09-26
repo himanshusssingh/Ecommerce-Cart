@@ -6,7 +6,21 @@ document.addEventListener("DOMContentLoaded", () => {
     { id: 4, name: "Tesla", price: 10000 },
   ];
 
-  const cart = [];
+  let cart = [];
+
+  //Render all cart item
+  function renderAllCartItem(){
+    cartItems.innerText = ` `;
+      emptyMassege.classList.remove = "hidden";
+      cartTotalMsg.classList.add("hidden");
+      totalPriceMsg.innerText =`$00.0`
+  cart.forEach((item) => {
+    console.log(item)
+    renderCart(item);
+  })
+  }
+
+
 
   const productsList = document.getElementById("product-list");
   const cartItems = document.getElementById("cart-items");
@@ -39,22 +53,22 @@ document.addEventListener("DOMContentLoaded", () => {
 
   //Render Cart
   function renderCart(product) {
-    cartItems.innerText = ` `;
     if (cart.length > 0) {
-      emptyMassege.classList.add = "hidden";
+      emptyMassege.classList.add("hidden");
       cartTotalMsg.classList.remove("hidden");
 
       let cartDiv = document.createElement("div");
       cartDiv.classList.add("product");
-      cartDiv.innerHTML = `<span>${product.name} - $${product.price}`;
+      cartDiv.innerHTML = `<span>${product.name} - $${product.price}</span> <button data-id=${product.id}>Delete</button>`;
 
       cartItems.appendChild(cartDiv);
 
       totalPriceMsg.textContent = `${calTotalPrice()}`;
     } else {
+      cartItems.innerText = ` `;
       emptyMassege.classList.remove = "hidden";
       cartTotalMsg.classList.add("hidden");
-      totalPriceMsg.innerText =    `$00.0`
+      totalPriceMsg.innerText =`$00.0`
 
       return;
     }
@@ -68,6 +82,18 @@ document.addEventListener("DOMContentLoaded", () => {
     });
     return totalPrice;
   }
+
+
+  // Delete a cart item
+  cartItems.addEventListener("click", (e) => {
+    if(e.target.tagName == "BUTTON"){
+      e.stopPropagation()
+      let cartDivId = parseInt(e.target.getAttribute("data-id"));
+      console.log(cartDivId)
+      cart = cart.filter((item) => cartDivId != item.id);
+      renderAllCartItem()
+    }
+  })
 
 
   //Ceckout
