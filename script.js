@@ -6,7 +6,8 @@ document.addEventListener("DOMContentLoaded", () => {
     { id: 4, name: "Tesla", price: 10000 },
   ];
 
-  let cart = [];
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
 
   //Render all cart item
   function renderAllCartItem(){
@@ -29,6 +30,12 @@ document.addEventListener("DOMContentLoaded", () => {
   const totalPriceMsg = document.getElementById("total-price");
   const checkoutBtn = document.getElementById("checkout-btn");
 
+
+  //Render all cart from localstorage at starting
+  renderAllCartItem();
+
+
+
   //Render Products
   products.forEach((product) => {
     let productDiv = document.createElement("div");
@@ -45,9 +52,16 @@ document.addEventListener("DOMContentLoaded", () => {
       let product = products.find((p) => p.id === productId);
       console.log(product);
       cart.push(product);
+      save(cart);
       renderCart(product);
     }
   });
+
+
+  //Save to local storage
+  function save(cart){
+    localStorage.setItem("cart", JSON.stringify(cart));
+  }
 
 
 
@@ -91,6 +105,7 @@ document.addEventListener("DOMContentLoaded", () => {
       let cartDivId = parseInt(e.target.getAttribute("data-id"));
       console.log(cartDivId)
       cart = cart.filter((item) => cartDivId != item.id);
+      save(cart)
       renderAllCartItem()
     }
   })
